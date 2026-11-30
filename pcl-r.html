@@ -45,7 +45,7 @@
           <div class="tabs" role="tablist">
             <button class="tab active" data-tab="psychopathy-101" role="tab" id="tab-psychopathy-101" aria-controls="psychopathy-101" aria-selected="true">PSYCHOPATHY 101</button>
             <button class="tab" data-tab="pcl-r" role="tab" id="tab-pcl-r" aria-controls="pcl-r" aria-selected="false">PCL-R</button>
-            <button class="tab" data-tab="research-and-publications" role="tab" id="tab-research-and-publications" aria-controls="research-and-publications" aria-selected="false">RESEARCH & PUBLICATIONS</button>
+            <button class="tab" data-tab="obtaining-the-pcl-r" role="tab" id="tab-obtaining-the-pcl-r" aria-controls="obtaining-the-pcl-r" aria-selected="false">OBTAINING THE PCL-R</button>
       </div>
     </div>
     </header>
@@ -423,7 +423,7 @@
                 <li>Blais, J., Forth, A. E., &amp; Hare, R. D. (2017). Examining the interrater reliability of the Hare Psychopathy Checklist–Revised across a large sample of trained raters. <cite>Psychological Assessment, 29</cite>, 762–775. <a class="ref-link" href="https://www.semanticscholar.org/paper/6136226eaed1d4bf204cc8736341e7a5fd930433" target="_blank" rel="noopener">Semantic Scholar<span class="sr-only">: Blais, Forth &amp; Hare (2017) (opens in a new tab)</span></a></li>
               </ul>
             </section>
-            <p class="editor-note">Publisher listings for the PCL-R and its derivatives are on the <a href="media.html#professional-resources">Professional Resources</a> tab of the Media page.</p>
+            <p class="editor-note">To order the PCL-R and its derivatives from MHS, see the <a href="#obtaining">Obtaining the PCL-R</a> tab.</p>
           </article>
 
           <article class="article-block">
@@ -497,9 +497,24 @@
               <button class="toggle-button" aria-expanded="false">Read More</button>
             </article>
         </div>
-        <div class="tab-content" id="research-and-publications" role="tabpanel" aria-labelledby="tab-research-and-publications" tabindex="0" style="margin: auto;">
-         <h2>Current Research</h2>
-          <p class="placeholder">In preparation: Dr. Hare's commentary on current research.</p>
+        <div class="tab-content" id="obtaining-the-pcl-r" role="tabpanel" aria-labelledby="tab-obtaining-the-pcl-r" tabindex="0" style="margin: auto;">
+          <article id="obtaining">
+            <h2>Obtaining the PCL-R and Related Instruments</h2>
+            <p>The PCL-R and its derivatives are published and distributed by <a href="https://storefront.mhs.com/" target="_blank" rel="noopener">Multi-Health Systems Inc. (MHS)<span class="sr-only"> (opens in a new tab)</span></a>, which holds the copyright for the PCL-R family of instruments. This website does not sell, distribute, or score any of these instruments. Manuals, forms, and scoring materials are available only through the publisher.</p>
+            <h3>Where to order</h3>
+            <ul style="margin-left: 15px;">
+              <li><a href="https://storefront.mhs.com/collections/pcl-r-2nd-ed" target="_blank" rel="noopener"><cite class="book">Hare Psychopathy Checklist-Revised</cite>, 2nd Edition (PCL-R)<span class="sr-only"> at MHS (opens in a new tab)</span></a></li>
+              <li><a href="https://storefront.mhs.com/collections/pcl-sv" target="_blank" rel="noopener"><cite class="book">Hare Psychopathy Checklist: Screening Version</cite> (PCL:SV)<span class="sr-only"> at MHS (opens in a new tab)</span></a></li>
+              <li><a href="https://storefront.mhs.com/collections/hare-p-scan" target="_blank" rel="noopener"><cite class="book">Hare P-Scan: Research Version</cite><span class="sr-only"> at MHS (opens in a new tab)</span></a></li>
+              <li><a href="https://storefront.mhs.com/collections/srp-4" target="_blank" rel="noopener"><cite class="book">Self-Report Psychopathy Scale</cite>, 4th Edition (SRP-4)<span class="sr-only"> at MHS (opens in a new tab)</span></a></li>
+            </ul>
+            <h3>Permissions, translations, and training</h3>
+            <ul style="margin-left: 15px;">
+              <li>Permission to reproduce excerpts, tables, or figures, and inquiries about translations: <a href="mailto:permissions@mhs.com">permissions@mhs.com</a></li>
+              <li>PCL-R workshops and training: <a href="mailto:mathew.montgomery@mhs.com">mathew.montgomery@mhs.com</a></li>
+            </ul>
+            <p class="editor-note">For background on how MHS came to hold these instruments, see Dr. Hare's note <a href="#copyright-permissions">The PCL-R: Copyright, Permissions, and Training</a>. Descriptions of each instrument and lists of available translations are on the <a href="media.html#professional-resources">Professional Resources</a> tab of the Media page. For Dr. Hare's published research, see <a href="research.html">Publications</a> on the Research page.</p>
+          </article>
         </div>
 
     </main>
@@ -569,8 +584,9 @@
             else if (event.key === 'End') next = tabs.length - 1;
             if (next !== null) { event.preventDefault(); tabs[next].focus(); tabs[next].click(); }
         });
-        // If the page is opened with a #hash link, activate the tab containing it
-        if (location.hash) {
+        // Activate the tab containing a #hash target (on load and on in-page links)
+        function showHashTarget() {
+          if (location.hash) {
             const hashTarget = document.getElementById(location.hash.slice(1));
             const pane = hashTarget ? hashTarget.closest('.tab-content') : null;
             if (pane) {
@@ -580,6 +596,9 @@
                 hashTarget.scrollIntoView();
             }
         }
+        }
+        showHashTarget();
+        window.addEventListener('hashchange', showHashTarget);
     </script>
 <script>
    // Read More functionality
